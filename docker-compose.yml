@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  cmms-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+    image: cmms-frontend:latest
+    env_file:
+      - .env
+    ports:
+      - "3004:3000"
+    restart: unless-stopped
